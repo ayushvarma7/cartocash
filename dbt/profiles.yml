@@ -1,0 +1,7 @@
+cartocash:
+  target: "{{ env_var('CARTOCASH_TARGET', 'dev') }}"
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('CARTOCASH_DB', '../data/warehouse/cartocash.duckdb') }}"
+      threads: 4

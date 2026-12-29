@@ -1,0 +1,31 @@
+name: cartocash
+version: "1.0.0"
+profile: cartocash
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+seed-paths: ["seeds"]
+clean-targets: ["target"]
+
+vars:
+  # Months that are not complete in the source. The workbook ends on 9 December 2011.
+  partial_months: ["2011-12-01"]
+  session_gap_minutes: 30
+
+models:
+  cartocash:
+    staging:
+      +schema: staging
+      +materialized: table
+    intermediate:
+      +schema: intermediate
+      +materialized: table
+    marts:
+      +schema: marts
+      +materialized: table
+    semantic:
+      +schema: marts
+      +materialized: table
+
+flags:
+  send_anonymous_usage_stats: false
