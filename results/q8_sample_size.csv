@@ -1,0 +1,5 @@
+relative_lift,baseline_rate,target_rate,visitors_per_arm,visitors_total,days_needed,data_origin,label
+0.05,0.06122,0.06428,98533,197066,180,generated,SIMULATED
+0.1,0.06122,0.06734,25192,50384,47,generated,SIMULATED
+0.15,0.06122,0.0704,11444,22888,21,generated,SIMULATED
+0.2,0.06122,0.07346,6576,13152,13,generated,SIMULATED
