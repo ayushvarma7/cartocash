@@ -1,0 +1,46 @@
+version: 2
+unit_tests:
+  - name: retention_month_arithmetic_and_blank_immature_cells
+    model: mart_customer_cohort
+    given:
+      - input: ref('fct_order')
+        rows:
+          - {customer_key: 1, order_date: 2010-11-30, order_amount: 10, is_cancellation: false}
+          - {customer_key: 1, order_date: 2011-01-01, order_amount: 10, is_cancellation: false}
+          - {customer_key: 2, order_date: 2010-12-15, order_amount: 10, is_cancellation: false}
+          - {customer_key: 2, order_date: 2011-12-02, order_amount: 10, is_cancellation: false}
+          - {customer_key: -1, order_date: 2011-01-15, order_amount: 10, is_cancellation: false}
+    expect:
+      # Last complete month is January 2011: December 2011 is partial and never a cell.
+      rows:
+        - {cohort_month: 2010-11-01, months_since_first: 0, cohort_size: 1, active_customers: 1}
+        - {cohort_month: 2010-11-01, months_since_first: 1, cohort_size: 1, active_customers: 0}
+        - {cohort_month: 2010-11-01, months_since_first: 2, cohort_size: 1, active_customers: 1}
+        - {cohort_month: 2010-12-01, months_since_first: 0, cohort_size: 1, active_customers: 1}
+        - {cohort_month: 2010-12-01, months_since_first: 1, cohort_size: 1, active_customers: 0}
+  - name: segment_boundaries
+    model: mart_customer_rfm
+    given:
+      - input: ref('fct_order')
+        format: sql
+        rows: |
+          -- as-of date is 2011-07-01 (day after the newest sale, customer 0)
+          select 0::bigint as customer_key, date '2011-06-30' as order_date, false as is_cancellation, 1::decimal(18,4) as order_amount
+          -- 90 days, 5 orders: champion
+          union all select 1, date '2011-04-02', false, 1 from range(5)
+          -- 91 days, 5 orders: active repeat
+          union all select 2, date '2011-04-01', false, 1 from range(5)
+          -- 180 days, 1 order: recent one-time
+          union all select 3, date '2011-01-02', false, 1
+          -- 181 days, 2 orders: quiet repeat
+          union all select 4, date '2011-01-01', false, 1 from range(2)
+          -- 181 days, 1 order: lapsed
+          union all select 5, date '2011-01-01', false, 1
+    expect:
+      rows:
+        - {customer_key: 0, recency_days: 1, segment: recent_one_time}
+        - {customer_key: 1, recency_days: 90, segment: champion}
+        - {customer_key: 2, recency_days: 91, segment: active_repeat}
+        - {customer_key: 3, recency_days: 180, segment: recent_one_time}
+        - {customer_key: 4, recency_days: 181, segment: quiet_repeat}
+        - {customer_key: 5, recency_days: 181, segment: lapsed_one_time}

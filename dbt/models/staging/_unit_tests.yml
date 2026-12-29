@@ -1,0 +1,22 @@
+version: 2
+unit_tests:
+  - name: overlap_is_matched_one_for_one_and_repeats_are_flagged
+    model: stg_retail__lines
+    given:
+      - input: source('raw', 'retail_lines')
+        format: csv
+        rows: |
+          invoice,stock_code,description,quantity,invoice_date,price,customer_id,country,source_sheet,source_row
+          1,10001,MUG,1,2010-12-02 10:00:00,2.0,7,France,Year 2009-2010,2
+          1,10001,MUG,1,2010-12-02 10:00:00,2.0,7,France,Year 2010-2011,2
+          1,10001,MUG,1,2010-12-02 10:00:00,2.0,7,France,Year 2010-2011,3
+          2,10001,MUG,1,2011-01-05 10:00:00,2.0,7,France,Year 2010-2011,4
+      - input: ref('non_product_codes')
+        rows:
+          - {stock_code: POST, category: postage, reason: x}
+    expect:
+      rows:
+        - {line_id: "Year 2009-2010#2", is_overlap: false, is_exact_repeat: false}
+        - {line_id: "Year 2010-2011#2", is_overlap: true, is_exact_repeat: false}
+        - {line_id: "Year 2010-2011#3", is_overlap: false, is_exact_repeat: true}
+        - {line_id: "Year 2010-2011#4", is_overlap: false, is_exact_repeat: false}

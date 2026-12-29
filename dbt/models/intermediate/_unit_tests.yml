@@ -1,0 +1,47 @@
+version: 2
+unit_tests:
+  - name: cancellation_sign_and_exclusions
+    model: int_retail__valid_lines
+    given:
+      - input: ref('stg_retail__lines')
+        rows:
+          - {line_id: a, invoice: "1", stock_code: "10001", quantity: 2, unit_price: 5, line_amount: 10, is_overlap: false, is_cancellation: false}
+          - {line_id: b, invoice: "C2", stock_code: "10001", quantity: -1, unit_price: 5, line_amount: -5, is_overlap: false, is_cancellation: true}
+          - {line_id: c, invoice: "3", stock_code: "POST", quantity: 1, unit_price: 9, line_amount: 9, is_overlap: false, is_cancellation: false}
+          - {line_id: d, invoice: "4", stock_code: "10001", quantity: -3, unit_price: 0, line_amount: 0, is_overlap: false, is_cancellation: false}
+          - {line_id: e, invoice: "5", stock_code: "10001", quantity: 1, unit_price: 5, line_amount: 5, is_overlap: true, is_cancellation: false}
+      - input: ref('non_product_codes')
+        rows:
+          - {stock_code: POST, category: postage, reason: x}
+    expect:
+      rows:
+        - {line_id: a, line_type: sale, exclusion_reason: null}
+        - {line_id: b, line_type: cancellation, exclusion_reason: null}
+        - {line_id: c, line_type: excluded, exclusion_reason: postage}
+        - {line_id: d, line_type: excluded, exclusion_reason: zero_price}
+        - {line_id: e, line_type: excluded, exclusion_reason: overlap}
+  - name: sessions_split_after_thirty_minutes_but_not_at_midnight
+    model: int_web__sessions
+    given:
+      - input: ref('stg_web__events')
+        format: sql
+        rows: |
+          -- visitor 1: exactly 30 minutes apart (same session), then 30 minutes and 1 ms (new)
+          select 0::bigint as event_ms, 1::bigint as visitor_id, 'view' as event_type, 1::bigint as item_id, null::bigint as transaction_id, null::timestamp as event_at, 'fixture' as data_origin
+          union all select 1800000, 1, 'view', 2, null, null, 'fixture'
+          union all select 3600001, 1, 'view', 3, null, null, 'fixture'
+          -- visitor 2: one minute either side of midnight
+          union all select 86340000, 2, 'view', 1, null, null, 'fixture'
+          union all select 86460000, 2, 'view', 2, null, null, 'fixture'
+          -- visitor 3: simultaneous events stay together
+          union all select 5000, 3, 'addtocart', 1, null, null, 'fixture'
+          union all select 5000, 3, 'view', 1, null, null, 'fixture'
+    expect:
+      rows:
+        - {visitor_id: 1, event_ms: 0, event_type: view, session_number: 1}
+        - {visitor_id: 1, event_ms: 1800000, event_type: view, session_number: 1}
+        - {visitor_id: 1, event_ms: 3600001, event_type: view, session_number: 2}
+        - {visitor_id: 2, event_ms: 86340000, event_type: view, session_number: 1}
+        - {visitor_id: 2, event_ms: 86460000, event_type: view, session_number: 1}
+        - {visitor_id: 3, event_ms: 5000, event_type: view, session_number: 1}
+        - {visitor_id: 3, event_ms: 5000, event_type: addtocart, session_number: 1}

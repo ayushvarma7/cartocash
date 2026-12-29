@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-29",
+  "code_commit_at_run": "8d1eda6",
+  "full_refresh_totals": {
+    "line_count": 1033062.0,
+    "net": 18981261.517,
+    "gross": 19700954.457,
+    "cancelled": 719692.94
+  },
+  "incremental_totals": {
+    "line_count": 1033062.0,
+    "net": 18981261.517,
+    "gross": 19700954.457,
+    "cancelled": 719692.94
+  },
+  "incremental_equals_full_refresh": true,
+  "naive_union_net_revenue": 19383625.027,
+  "correct_net_revenue": 18981261.517,
+  "double_counted_revenue": 402363.51,
+  "overlap_rows_removed": 22523,
+  "exact_repeat_lines_kept": 11790,
+  "exact_repeat_net_amount_kept": 53862.45,
+  "fct_order_line_full_refresh_seconds": [
+    1.75,
+    1.6,
+    1.62,
+    1.6,
+    1.6
+  ],
+  "fct_order_line_incremental_seconds": [
+    1.26,
+    1.27,
+    1.27,
+    1.27,
+    1.29
+  ],
+  "median_full_refresh_seconds": 1.6,
+  "median_incremental_seconds": 1.27,
+  "first_incremental_run_with_one_reloaded_month_seconds": 2.32,
+  "note": "Times include dbt start-up, which dominates at this size."
+}

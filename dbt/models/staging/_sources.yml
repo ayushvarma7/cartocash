@@ -1,0 +1,18 @@
+version: 2
+sources:
+  - name: raw
+    schema: raw
+    config:
+      loaded_at_field: loaded_at
+      freshness:
+        warn_after: {count: 35, period: day}
+    tables:
+      - name: retail_lines
+        description: Source rows from UCI Online Retail II, loaded month by month.
+      - name: events
+        description: Web events (Retailrocket layout). See data_origin for real or generated.
+      - name: item_properties
+        description: Item category and availability changes.
+      - name: load_audit
+        config:
+          freshness: null
