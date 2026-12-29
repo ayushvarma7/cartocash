@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-29",
+  "code_commit_at_run": "ff9ade0",
+  "before_window_functions": {
+    "overlap_rows": 22523,
+    "seconds": [
+      0.523,
+      0.468,
+      0.348,
+      0.456,
+      0.511
+    ],
+    "median_seconds": 0.468
+  },
+  "after_group_and_join": {
+    "overlap_rows": 22523,
+    "seconds": [
+      0.127,
+      0.156,
+      0.154,
+      0.153,
+      0.145
+    ],
+    "median_seconds": 0.153
+  }
+}

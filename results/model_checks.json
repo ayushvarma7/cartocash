@@ -1,6 +1,6 @@
 {
   "date": "2026-12-29",
-  "code_commit_at_run": "8d1eda6",
+  "code_commit_at_run": "ff9ade0",
   "full_refresh_totals": {
     "line_count": 1033062.0,
     "net": 18981261.517,
@@ -21,21 +21,21 @@
   "exact_repeat_lines_kept": 11790,
   "exact_repeat_net_amount_kept": 53862.45,
   "fct_order_line_full_refresh_seconds": [
-    1.75,
-    1.6,
-    1.62,
-    1.6,
-    1.6
+    4.35,
+    2.36,
+    2.77,
+    2.49,
+    2.59
   ],
   "fct_order_line_incremental_seconds": [
-    1.26,
-    1.27,
-    1.27,
-    1.27,
-    1.29
+    2.09,
+    2.24,
+    1.99,
+    1.94,
+    2.03
   ],
-  "median_full_refresh_seconds": 1.6,
-  "median_incremental_seconds": 1.27,
-  "first_incremental_run_with_one_reloaded_month_seconds": 2.32,
+  "median_full_refresh_seconds": 2.59,
+  "median_incremental_seconds": 2.03,
+  "first_incremental_run_with_one_reloaded_month_seconds": 3.51,
   "note": "Times include dbt start-up, which dominates at this size."
 }

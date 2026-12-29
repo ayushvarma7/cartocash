@@ -1,7 +1,7 @@
 metric,metricflow,independent,match
 gross_revenue,19700954.457,19700954.457000002,True
 cancelled_value,719692.94,719692.94,True
-net_revenue,18981261.517,18981261.517,True
+net_revenue,18981261.517,18981261.516999997,True
 orders,39516.0,39516.0,True
 average_order_value,498.5563937898572,498.55639378985734,True
 active_customers,5852.0,5852.0,True

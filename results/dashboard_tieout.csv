@@ -1,0 +1,11 @@
+check,dashboard_export,metricflow,difference,match
+"net revenue, Nov 2011",1432734.99,1432734.99,0.0,True
+"gross revenue, Nov 2010",1435680.12,1435680.122,-0.002,True
+"orders, Nov 2011",2751.0,2751.0,0.0,True
+"average order value, Nov 2011",529.9,529.8965939658306,0.003406,True
+"active customers, Nov 2011",1660.0,1660.0,0.0,True
+"net revenue, all months",18981261.51,18981261.517,-0.007,True
+"cancelled value, all months",719692.9400000001,719692.94,0.0,True
+"net revenue, France",293626.34,293626.34,0.0,True
+"month-1 retention, all cohorts",0.2334457660216581,0.2334457660216581,0.0,True
+strict view-to-cart rate,0.046201595917044716,0.046201595917044716,0.0,True

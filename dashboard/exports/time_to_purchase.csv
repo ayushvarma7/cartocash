@@ -1,0 +1,6 @@
+bucket,buyers,data_origin
+1: under 5 minutes,518,generated
+2: 5 to 30 minutes,1620,generated
+3: 30 minutes to 1 day,19,generated
+4: 1 to 7 days,386,generated
+5: over 7 days,239,generated

@@ -1,0 +1,6 @@
+segment,customers,net_revenue,median_recency_days,median_orders
+champion,1611,12263762.24,20.0,10.0
+active_repeat,1385,1845526.68,57.0,3.0
+quiet_repeat,1238,1758861.37,379.5,3.0
+lapsed_one_time,1143,370240.55,446.0,1.0
+recent_one_time,475,174910.04,59.0,1.0

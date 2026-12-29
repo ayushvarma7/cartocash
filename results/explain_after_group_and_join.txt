@@ -1,0 +1,65 @@
+╭─ Summary ──────────╮
+│ Total Time: 0.149s │
+╰────────────────────╯
+╭─ CTE ────────────────────────────────────╮
+│ CTE Name: keyed                          │
+│ Table Index: 0                           │
+│ Execution Mode: MATERIALIZED             │
+│ Order Mode: UNORDERED                    │
+│ Materialized Consumers: 2                │
+│ 0 rows                           110.0ms │
+╰─────────────────────┰┰───────────────────╯
+                      ┃┠──────────────────────────────────────────────╮
+╭─ Projection ────────┚┖───────────────────╮  ╭─ Ungrouped Aggregate ─┴───────────────────────╮
+│ Projections: n, source_sheet, invoice,   │  │ Aggregates: sum(#0)                           │
+│              stock_code, description,    │  │ 1 row                                     0µs │
+│              quantity, invoice_date,     │  ╰───────────────────────┬───────────────────────╯
+│              price, customer_id, country │  ╭─ Projection ──────────┴───────────────────────╮
+│ 1,055,238 rows                       0µs │  │ Projections: overlap                          │
+╰─────────────────────┒┎───────────────────╯  │ 22,202 rows                               0µs │
+╭─ Projection ────────┚┖───────────────────╮  ╰───────────────────────┬───────────────────────╯
+│ Projections:                             │  ╭─ Hash Join ───────────┴───────────────────────╮
+│ __internal_decompress_string(#0),        │  │ Join Type: INNER                              │
+│ __internal_decompress_string(#1),        │  │ Conditions:                                   │
+│ __internal_decompress_string(#2), #3,    │  │ description IS NOT DISTINCT FROM description, │
+│ __internal_decompress_string(#4), #5,    │  │ customer_id IS NOT DISTINCT FROM customer_id, │
+│ __internal_decompress_string(#6),        │  │ invoice = invoice, stock_code = stock_code,   │
+│ __internal_decompress_string(#7), #8, #9 │  │ quantity = quantity,                          │
+│ 1,055,238 rows                    20.0ms │  │ invoice_date = invoice_date, price = price,   │
+╰─────────────────────┒┎───────────────────╯  │ country = country,                            │
+╭─ Hash Group By ─────┚┖───────────────────╮  │ source_sheet < source_sheet                   │
+│ Groups: #0, #1, #2, #3, #4, #5, #6, #7,  │  │ 22,202 rows                           460.0ms │
+│         #8                               │  ╰───────────────────────┰┰──────────────────────╯
+│ Aggregates: count_star()                 │                          ┃┠──────────────────────────────────────┰┒
+│ 1,055,238 rows                   400.0ms │  ╭─ CTE Scan ────────────┚┖──────────────────────╮  ╭─ CTE Scan ─┚┖───────────╮
+╰─────────────────────┒┎───────────────────╯  │ CTE Index: 0                                  │  │ CTE Index: 0            │
+╭─ Projection ────────┚┖───────────────────╮  │ 1,055,238 rows                            0µs │  │ 1,055,238 rows   10.0ms │
+│ Projections: source_sheet, invoice,      │  ╰───────────────────────────────────────────────╯  ╰─────────────────────────╯
+│              stock_code, description,    │
+│              quantity, invoice_date,     │
+│              price, customer_id, country │
+│ 1,067,371 rows                       0µs │
+╰─────────────────────┒┎───────────────────╯
+╭─ Projection ────────┚┖───────────────────╮
+│ Projections:                             │
+│ __internal_compress_string_uhugeint(#0), │
+│ __internal_compress_string_ubigint(#1),  │
+│ __internal_compress_string_uhugeint(#2), │
+│ #3,                                      │
+│ __internal_compress_string_ubigint(#4),  │
+│ #5,                                      │
+│ __internal_compress_string_uhugeint(#6), │
+│ __internal_compress_string_ubigint(#7),  │
+│ #8                                       │
+│ 1,067,371 rows                       0µs │
+╰─────────────────────┒┎───────────────────╯
+╭─ Table Scan ────────┚┖───────────────────╮
+│ Table: cartocash.raw.retail_lines        │
+│ Type: Sequential Scan                    │
+│ Projections: source_sheet, invoice,      │
+│              stock_code, description,    │
+│              quantity, invoice_date,     │
+│              price, customer_id, country │
+│ Row Groups Scanned: 9 / 9                │
+│ 1,067,371 rows                    10.0ms │
+╰──────────────────────────────────────────╯

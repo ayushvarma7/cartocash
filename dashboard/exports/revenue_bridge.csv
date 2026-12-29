@@ -1,0 +1,17 @@
+step_order,step,line_rows,amount,running_total
+1,raw_quantity_x_price,1067371,19287250.568,19287250.568
+2,remove_overlap,22523,-377488.45,18909762.118
+3,remove_postage,3789,-433410.51,18476351.608
+4,remove_discount,173,12879.63,18489231.238
+5,remove_manual,1403,82935.57,18572166.808
+6,remove_fee,152,264936.179,18837102.987
+7,remove_bad_debt,6,147614.08,18984717.067
+8,remove_adjustment,70,-7566.29,18977150.777
+9,remove_samples,102,6000.85,18983151.627
+10,remove_test,17,-203.5,18982948.127
+11,remove_gift_voucher,101,-1686.61,18981261.517
+12,remove_zero_price,5973,0.0,18981261.517
+13,remove_negative_price,0,0.0,18981261.517
+14,remove_negative_quantity,0,0.0,18981261.517
+15,net_revenue,1033062,18981261.517,18981261.517
+16,unexplained_difference,0,0.0,0.0

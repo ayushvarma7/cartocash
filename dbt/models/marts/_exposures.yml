@@ -1,0 +1,25 @@
+version: 2
+exposures:
+  - name: retail_dashboard
+    type: dashboard
+    maturity: medium
+    description: Tableau Public dashboard (Executive, Customers, Funnel) fed by dashboard/exports.
+    depends_on:
+      - ref('fct_order_line')
+      - ref('dim_customer')
+      - ref('dim_product')
+      - ref('mart_customer_cohort')
+      - ref('mart_customer_rfm')
+      - ref('mart_funnel_daily')
+      - ref('fct_web_session')
+      - ref('ops_revenue_bridge')
+    owner: {name: Retail analytics}
+  - name: retail_memo
+    type: analysis
+    maturity: medium
+    description: One-page memo to the retail manager (docs/memo.md).
+    depends_on:
+      - ref('fct_order_line')
+      - ref('fct_order')
+      - ref('mart_customer_rfm')
+    owner: {name: Retail analytics}

@@ -1,0 +1,4 @@
+step_order,step,loose_sessions,strict_sessions,strict_rate_from_previous,data_origin
+1,view,197504.0,197504.0,,generated
+2,add_to_cart,9318.0,9125.0,0.0462,generated
+3,purchase,2791.0,2709.0,0.2969,generated
