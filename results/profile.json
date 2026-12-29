@@ -1,0 +1,173 @@
+{
+  "observed": {
+    "total_rows": 1067371,
+    "sheet1_rows": 525461,
+    "sheet2_rows": 541910,
+    "period": [
+      "2009-12-01 07:45:00",
+      "2011-12-09 12:50:00"
+    ],
+    "calendar_months": 25,
+    "overlap_rows_per_sheet": 22523,
+    "overlap_copies_identical": true,
+    "rows_after_overlap_removal": 1044848,
+    "exact_duplicates_after_overlap": 11812,
+    "missing_customer_rows": 243007,
+    "cancellation_rows": 19494,
+    "negative_qty_not_cancellation": 3457,
+    "zero_price_rows": 6202,
+    "negative_price_rows": 5,
+    "customers": 5942,
+    "countries": 43,
+    "stock_codes": 5305,
+    "stock_codes_case_insensitive": 5132,
+    "codes_with_multiple_descriptions": 1232,
+    "non_standard_codes": [
+      "47503J ",
+      "ADJUST",
+      "ADJUST2",
+      "AMAZONFEE",
+      "B",
+      "BANK CHARGES",
+      "C2",
+      "C3",
+      "CRUK",
+      "D",
+      "DCGS0003",
+      "DCGS0004",
+      "DCGS0006",
+      "DCGS0016",
+      "DCGS0027",
+      "DCGS0036",
+      "DCGS0037",
+      "DCGS0039",
+      "DCGS0041",
+      "DCGS0044",
+      "DCGS0053",
+      "DCGS0055",
+      "DCGS0056",
+      "DCGS0057",
+      "DCGS0058",
+      "DCGS0059",
+      "DCGS0060",
+      "DCGS0062",
+      "DCGS0066N",
+      "DCGS0066P",
+      "DCGS0067",
+      "DCGS0068",
+      "DCGS0069",
+      "DCGS0070",
+      "DCGS0071",
+      "DCGS0072",
+      "DCGS0073",
+      "DCGS0074",
+      "DCGS0075",
+      "DCGS0076",
+      "DCGSLBOY",
+      "DCGSLGIRL",
+      "DCGSSBOY",
+      "DCGSSGIRL",
+      "DOT",
+      "GIFT",
+      "M",
+      "PADS",
+      "POST",
+      "S",
+      "SP1002",
+      "TEST001",
+      "TEST002",
+      "gift_0001_10",
+      "gift_0001_20",
+      "gift_0001_30",
+      "gift_0001_40",
+      "gift_0001_50",
+      "gift_0001_60",
+      "gift_0001_70",
+      "gift_0001_80",
+      "gift_0001_90",
+      "m"
+    ]
+  },
+  "comparison": {
+    "total_rows": {
+      "expected": 1067371,
+      "observed": 1067371,
+      "match": true
+    },
+    "sheet1_rows": {
+      "expected": 525461,
+      "observed": 525461,
+      "match": true
+    },
+    "sheet2_rows": {
+      "expected": 541910,
+      "observed": 541910,
+      "match": true
+    },
+    "calendar_months": {
+      "expected": 25,
+      "observed": 25,
+      "match": true
+    },
+    "overlap_rows_per_sheet": {
+      "expected": 22523,
+      "observed": 22523,
+      "match": true
+    },
+    "rows_after_overlap_removal": {
+      "expected": 1044848,
+      "observed": 1044848,
+      "match": true
+    },
+    "exact_duplicates_after_overlap": {
+      "expected": 11812,
+      "observed": 11812,
+      "match": true
+    },
+    "missing_customer_rows": {
+      "expected": 243007,
+      "observed": 243007,
+      "match": true
+    },
+    "cancellation_rows": {
+      "expected": 19494,
+      "observed": 19494,
+      "match": true
+    },
+    "negative_qty_not_cancellation": {
+      "expected": 3457,
+      "observed": 3457,
+      "match": true
+    },
+    "zero_price_rows": {
+      "expected": 6202,
+      "observed": 6202,
+      "match": true
+    },
+    "negative_price_rows": {
+      "expected": 5,
+      "observed": 5,
+      "match": true
+    },
+    "customers": {
+      "expected": 5942,
+      "observed": 5942,
+      "match": true
+    },
+    "countries": {
+      "expected": 43,
+      "observed": 43,
+      "match": true
+    },
+    "stock_codes": {
+      "expected": 5305,
+      "observed": 5305,
+      "match": true
+    },
+    "codes_with_multiple_descriptions": {
+      "expected": 1232,
+      "observed": 1232,
+      "match": true
+    }
+  }
+}

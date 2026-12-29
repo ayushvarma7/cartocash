@@ -1,0 +1,26 @@
+stock_code,category,reason
+POST,postage,Postage charge
+DOT,postage,Dotcom postage charge
+C2,postage,Carriage charge
+C3,postage,Carriage charge
+D,discount,Manual discount
+M,manual,Manual entry with unknown content
+BANK CHARGES,fee,Bank charges
+AMAZONFEE,fee,Marketplace fee
+CRUK,fee,Charity commission
+B,bad_debt,Bad debt adjustment
+ADJUST,adjustment,Accounting adjustment
+ADJUST2,adjustment,Accounting adjustment
+S,samples,Samples
+TEST001,test,Test product
+TEST002,test,Test product
+GIFT,gift_voucher,Gift voucher (deferred revenue)
+GIFT_0001_10,gift_voucher,Gift voucher (deferred revenue)
+GIFT_0001_20,gift_voucher,Gift voucher (deferred revenue)
+GIFT_0001_30,gift_voucher,Gift voucher (deferred revenue)
+GIFT_0001_40,gift_voucher,Gift voucher (deferred revenue)
+GIFT_0001_50,gift_voucher,Gift voucher (deferred revenue)
+GIFT_0001_60,gift_voucher,Gift voucher (deferred revenue)
+GIFT_0001_70,gift_voucher,Gift voucher (deferred revenue)
+GIFT_0001_80,gift_voucher,Gift voucher (deferred revenue)
+GIFT_0001_90,gift_voucher,Gift voucher (deferred revenue)
