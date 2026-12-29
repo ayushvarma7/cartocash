@@ -1,0 +1,55 @@
+name: cartocash
+
+x-airflow: &airflow
+  build:
+    context: .
+    dockerfile: airflow/Dockerfile
+  image: cartocash-airflow:local
+  user: "${AIRFLOW_UID:-50000}:0"
+  environment:
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__CORE__PARALLELISM: "4"
+    AIRFLOW__CORE__EXECUTION_API_SERVER_URL: http://airflow-api:8080/execution/
+    AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "true"  # local only, bound to 127.0.0.1
+    AIRFLOW__API_AUTH__JWT_SECRET: ${AIRFLOW_JWT_SECRET}
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:${POSTGRES_PASSWORD}@postgres/airflow
+    CARTOCASH_DATA: /opt/cartocash/data
+    CARTOCASH_DB: /opt/cartocash/data/warehouse/cartocash.duckdb
+    DBT_TARGET_PATH: /tmp/dbt-target
+    DBT_LOG_PATH: /tmp/dbt-logs
+  volumes:
+    - ./airflow/dags:/opt/airflow/dags:ro
+    - .:/opt/cartocash
+  depends_on:
+    postgres:
+      condition: service_healthy
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: airflow
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "airflow"]
+      interval: 5s
+      retries: 10
+
+  airflow-init:
+    <<: *airflow
+    command: bash -c "airflow db migrate && airflow pools set duckdb_writer 1 'Single DuckDB writer'"
+
+  airflow-api:
+    <<: *airflow
+    command: airflow api-server
+    ports: ["127.0.0.1:8088:8080"]
+
+  airflow-scheduler:
+    <<: *airflow
+    command: airflow scheduler
+
+  airflow-dag-processor:
+    <<: *airflow
+    command: airflow dag-processor
