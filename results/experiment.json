@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-29",
+  "code_commit_at_run": "dbc1eb1",
+  "label": "SIMULATED experiment",
+  "data_origin": "generated",
+  "unit_of_randomisation": "visitor",
+  "metric": "share of visitors who add to cart",
+  "visitors": 150000,
+  "days_observed": 137,
+  "new_visitors_per_day": 1094.9,
+  "baseline_rate": 0.06122,
+  "alpha": 0.05,
+  "planned_power": 0.8,
+  "minimum_relative_lift": 0.1,
+  "visitors_per_arm_needed": 25192,
+  "visitors_per_arm_used": 25192,
+  "days_needed": 47,
+  "aa_runs": 2000,
+  "aa_false_positive_rate": 0.059,
+  "aa_false_positive_95ci": [
+    0.04949422085016707,
+    0.070196614851898
+  ],
+  "power_runs": 2000,
+  "achieved_power": 0.788,
+  "achieved_power_95ci": [
+    0.7695437267430473,
+    0.805352054022951
+  ],
+  "peeking_looks": 10,
+  "peeking_false_positive_rate": 0.208,
+  "peeking_false_positive_95ci": [
+    0.19078001256254865,
+    0.22633954304970297
+  ],
+  "readout": {
+    "control_visitors": 25192,
+    "control_converted": 1509,
+    "treatment_visitors": 25192,
+    "treatment_converted": 1705,
+    "difference": 0.007780247697681805,
+    "difference_95ci": [
+      0.00351307750409555,
+      0.01204741789126806
+    ],
+    "p_value": 0.00035276501714335775
+  },
+  "sample_ratio_check": {
+    "healthy_counts": [
+      74991,
+      75009
+    ],
+    "healthy_p_value": 0.9629310219180255,
+    "broken_counts": [
+      74991,
+      72759
+    ],
+    "broken_p_value": 6.371077912867492e-09
+  }
+}
