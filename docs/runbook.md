@@ -22,5 +22,14 @@ Another process holds the warehouse (an open shell, a running task). Close it. D
 ## A month loads with zero valid lines
 The incremental model would keep that month's old rows. Run a full refresh.
 
+## Alerts and health
+A failed task appends a line to `data/alerts.jsonl` (and posts to `ALERT_WEBHOOK_URL` if set).
+`make health` lists failed loads, missing periods and unusual row counts. `make alert-drill`
+(with Airflow up) breaks one file on purpose and restores it.
+
+## Streaming
+`make stream-up`, `make stream-drill`, `make stream-down`. The drill deletes and rebuilds
+`data/warehouse/stream.duckdb`; the batch warehouse is only read.
+
 ## A metric disagrees
 Run `make crosscheck`; the table shows which metric differs from the raw calculation.

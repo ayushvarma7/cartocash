@@ -2,6 +2,8 @@
 
 **Question:** where is an online retailer's growth, and can everyone agree what the numbers are?
 
+**New here?** [docs/EXPLAIN.md](docs/EXPLAIN.md) walks through the whole pipeline in plain language.
+
 ## Findings (real transactions, December 2009 to December 2011)
 - Net revenue grew only **1.8%** year on year (£9.19m to £9.35m). Orders per identified customer
   fell from 4.29 to 4.11, worth about £368,000.
@@ -34,6 +36,8 @@ workbook, event files -> monthly / daily landing files + manifest
   -> Airflow: land -> validate -> load raw -> dbt build -> publish -> export
   -> DuckDB: raw -> staging -> intermediate -> star schema
   -> MetricFlow -> SQL analysis, dashboard CSVs, experiment -> memo
+
+web event files -> Redpanda (Kafka API) -> consumer -> separate DuckDB, bad messages -> dead-letter topic
 ```
 
 ## Measured
@@ -47,6 +51,9 @@ workbook, event files -> monthly / daily landing files + manifest
 | A/A false positive rate (simulated) | 5.9% (95% 4.9 to 7.0) | results/experiment.json |
 | Power, planned against achieved (simulated) | 80% against 78.8% | results/experiment.json |
 | Exported dashboard CSV numbers tied to MetricFlow | 11 of 11 | results/dashboard_tieout.csv |
+| Stream (generated events): consumer crashed before commit, then restarted | 341,943 sent, 341,943 rows, none lost or duplicated | results/streaming.json |
+| Stream: whole topic delivered again; bad messages | no rows added; 4 of 4 dead-lettered | results/streaming.json |
+| Alert drill: bad file, then fixed | alert raised, health red, then green | results/alert_drill.json |
 
 ## More findings
 | Question | Short answer |
@@ -68,7 +75,9 @@ Details and limits: [analysis/findings.md](analysis/findings.md). Static preview
 | Revenue forecast | seasonal naive (6.91% error on 6 held-out months) beat a growth-adjusted model (8.40%) | [docs/forecast.md](docs/forecast.md) |
 | Metrics API | read-only, validated queries; `make api` | [docs/metrics-api.md](docs/metrics-api.md) |
 | Metrics agent | 30 questions, answer key checked (22 of 22); no model run yet | [docs/metrics-agent.md](docs/metrics-agent.md) |
-| Snowflake target | profile and notes only, never run | [docs/snowflake.md](docs/snowflake.md) |
+| Snowflake target | raw loader and dbt profile written, never run | [docs/snowflake.md](docs/snowflake.md) |
+| Streaming | Redpanda producer and consumer with crash drill; `make stream-up stream-drill stream-down` | [docs/EXPLAIN.md](docs/EXPLAIN.md) |
+| Monitoring | Airflow failure alerts and `make health` | [docs/runbook.md](docs/runbook.md) |
 
 ## Screenshots
 Airflow, monthly retail loads:
@@ -96,6 +105,7 @@ make all
 ```
 `make all` downloads the workbook (45 MB), generates web events, builds and checks everything.
 For orchestration: `make airflow-up`, then `make backfill` and `bash airflow/backfill_web.sh`, then `make airflow-down`.
+Streaming needs Docker and the landed web events (`make all` first).
 
 ## Data and licences
 - Online Retail II: Chen, D. (2012), UCI Machine Learning Repository,
