@@ -35,3 +35,16 @@ retention heatmap; the recommendation; the broken-metric pull request.
 ## 6. Airflow
 `make airflow-up` creates `.env` with random local secrets. Nothing to sign up for.
 The UI is at http://localhost:8088 (local only, no login).
+
+## 7. Run the metrics agent with a real model
+No model has been run yet, so there is **no accuracy figure**. Pick one option, then `make agent-eval`.
+
+- Local, free: install Ollama, `ollama pull <model>`, then
+  `AGENT_PROVIDER=ollama AGENT_MODEL=<model> make agent-eval`
+- Anthropic: `export ANTHROPIC_API_KEY=...`, then `AGENT_PROVIDER=anthropic make agent-eval`
+- OpenAI or compatible: `export OPENAI_API_KEY=...`, then
+  `AGENT_PROVIDER=openai AGENT_MODEL=<model> make agent-eval`
+
+Keys stay in your shell; never write them into a file in the repo. Hosted models may charge. The
+results land in `results/agent_eval_*.json`; read the wrong answers before quoting a number.
+

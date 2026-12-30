@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-30",
+  "code_commit_at_run": "5775b83",
+  "questions": 30,
+  "answerable": 22,
+  "unanswerable": 8,
+  "gold_specs_matching_reference_sql": 22,
+  "mismatches": [],
+  "note": "No model involved. This checks the answer key, not the agent."
+}

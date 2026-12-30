@@ -3,7 +3,7 @@ DBT := cd dbt && ../.venv/bin/dbt
 PYTHON312 ?= python3.12
 
 .PHONY: setup test download land web web-real load build all publish export charts crosscheck \
-	tieout analysis experiment airflow-up backfill airflow-down docs forecast api
+	tieout analysis experiment airflow-up backfill airflow-down docs forecast api agent-check agent-eval
 
 setup:
 	$(PYTHON312) -m venv .venv
@@ -82,3 +82,10 @@ forecast:
 
 api:            ## read-only metrics API on http://127.0.0.1:8000/docs
 	.venv/bin/uvicorn service.api:app --host 127.0.0.1 --port 8000
+
+agent-check:    ## answer key: gold metric requests against reference SQL, no model needed
+	PYTHONPATH=. $(PY) -m service.evaluate --check-gold
+
+agent-eval:     ## needs a model, see docs/metrics-agent.md
+	PYTHONPATH=. $(PY) -m service.evaluate --mode metrics
+	PYTHONPATH=. $(PY) -m service.evaluate --mode sql
