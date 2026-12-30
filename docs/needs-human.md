@@ -48,6 +48,9 @@ No model has been run yet, so there is **no accuracy figure**. Pick one option, 
 Keys stay in your shell; never write them into a file in the repo. Hosted models may charge. The
 results land in `results/agent_eval_*.json`; read the wrong answers before quoting a number.
 
-## 8. Alerts to chat (optional)
+## 8. Snowflake (optional)
+Follow `docs/snowflake.md`. The loader is written but has never touched an account.
+
+## 9. Alerts to chat (optional)
 Put `ALERT_WEBHOOK_URL=<incoming webhook URL>` in `.env`, then restart Airflow. Without it, alerts
 are written to `data/alerts.jsonl` only.

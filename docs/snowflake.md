@@ -20,9 +20,11 @@ you have time to finish: the trial lasts 30 days or until the credit runs out.
    CREATE DATABASE CARTOCASH;
    CREATE ROLE CARTOCASH_ROLE;  -- grant it usage on the warehouse and ownership of the database
    ```
-3. `.venv/bin/pip install "dbt-snowflake<2"` and export the `SNOWFLAKE_*` variables.
-4. **Load the raw tables.** This is not built: copy `raw.retail_lines`, `raw.events`,
-   `raw.item_properties` and `raw.load_audit` from DuckDB (export to Parquet, then `PUT` and `COPY INTO`).
+3. `.venv/bin/pip install "dbt-snowflake<2" -r requirements-snowflake.txt` and export the `SNOWFLAKE_*`
+   variables.
+4. Load the retail raw table: `.venv/bin/python ingest/snowflake_load.py all`
+   (`--dry-run` prints the SQL first). It replaces each month in a transaction, so reruns are safe.
+   It has only been checked as text. Web events are not loaded.
 5. `cd dbt && ../.venv/bin/dbt build --target snowflake --profiles-dir .`
 6. Record every change you had to make, take screenshots, then drop the warehouse.
 
