@@ -3,7 +3,7 @@ DBT := cd dbt && ../.venv/bin/dbt
 PYTHON312 ?= python3.12
 
 .PHONY: setup test download land web web-real load build all publish export charts crosscheck \
-	tieout analysis experiment airflow-up backfill airflow-down docs forecast api agent-check agent-eval
+	tieout analysis experiment airflow-up backfill airflow-down docs forecast api agent-check agent-eval stream-up stream-drill stream-down
 
 setup:
 	$(PYTHON312) -m venv .venv
@@ -89,3 +89,14 @@ agent-check:    ## answer key: gold metric requests against reference SQL, no mo
 agent-eval:     ## needs a model, see docs/metrics-agent.md
 	PYTHONPATH=. $(PY) -m service.evaluate --mode metrics
 	PYTHONPATH=. $(PY) -m service.evaluate --mode sql
+
+stream-up:      ## Kafka API broker (Redpanda) on 127.0.0.1:19092
+	test -f .env || $(MAKE) .env
+	.venv/bin/pip install -q -r requirements-stream.txt
+	docker compose --profile stream up -d --wait redpanda
+
+stream-drill:   ## produce, crash the consumer, restart, redeliver, check counts
+	$(PY) ingest/stream_drill.py
+
+stream-down:
+	docker compose --profile stream rm -sf redpanda

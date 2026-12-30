@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-30",
+  "code_commit_at_run": "3d3315a",
+  "events_origin": "generated",
+  "events_sent_each_time": 341943,
+  "distinct_events_in_batch_path": 341943,
+  "rows_after_crash_before_commit": 15000,
+  "rows_after_restart": 341943,
+  "resume_seconds": 11.0,
+  "messages_read_after_restart": 331947,
+  "bad_messages_sent": 4,
+  "dead_lettered": 4,
+  "messages_read_on_redelivery": 341943,
+  "events_sent_on_redelivery": 341943,
+  "rows_after_redelivery": 341943,
+  "passed": true
+}
