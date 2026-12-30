@@ -110,15 +110,20 @@ class Runner:
         # DuckDB names the catalog after the file, and the models refer to it by that name.
         self.db = work / f"{source.stem.removesuffix('_readonly')}.duckdb"
         shutil.copyfile(source, self.db)
-        self.env = {**os.environ, "CARTOCASH_DB": str(self.db), "DBT_PROFILES_DIR": ".",
-                    "DBT_TARGET_PATH": str(work / "target"), "DBT_LOG_PATH": str(work / "logs")}
+        # mf reads the compiled manifest from the project folder, so use a private copy of the
+        # project: another build (tests, a different database) cannot change what we query.
+        self.project = work / "dbt"
+        shutil.copytree(ROOT / "dbt", self.project,
+                        ignore=shutil.ignore_patterns("target", "logs", ".user.yml"))
+        self.env = {**os.environ, "CARTOCASH_DB": str(self.db), "DBT_PROFILES_DIR": "."}
+        self.env.pop("DBT_TARGET_PATH", None)
         self._run("dbt", "parse")
         with duckdb.connect(str(self.db), read_only=True) as con:
             self.countries = {r[0] for r in
                               con.execute("select country_name from marts.dim_country").fetchall()}
 
     def _run(self, tool: str, *args: str) -> None:
-        done = subprocess.run([str(Path(sys.executable).parent / tool), *args], cwd=ROOT / "dbt",
+        done = subprocess.run([str(Path(sys.executable).parent / tool), *args], cwd=self.project,
                               env=self.env, capture_output=True, text=True, timeout=120)
         if done.returncode != 0:
             raise RuntimeError(f"{tool} failed: {(done.stdout + done.stderr)[-1500:]}")
