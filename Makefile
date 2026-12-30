@@ -3,7 +3,7 @@ DBT := cd dbt && ../.venv/bin/dbt
 PYTHON312 ?= python3.12
 
 .PHONY: setup test download land web web-real load build all publish export charts crosscheck \
-	tieout analysis experiment airflow-up backfill airflow-down docs forecast
+	tieout analysis experiment airflow-up backfill airflow-down docs forecast api
 
 setup:
 	$(PYTHON312) -m venv .venv
@@ -79,3 +79,6 @@ docs:
 
 forecast:
 	$(PY) analysis/forecast/forecast.py
+
+api:            ## read-only metrics API on http://127.0.0.1:8000/docs
+	.venv/bin/uvicorn service.api:app --host 127.0.0.1 --port 8000

@@ -1,25 +1,10 @@
 """Integration: fixtures -> warehouse -> dbt build -> MetricFlow -> independent cross-check."""
-import os
 import subprocess
 import sys
 from pathlib import Path
 
 import duckdb
-import pytest
-
 ROOT = Path(__file__).resolve().parents[1]
-
-
-@pytest.fixture(scope="module")
-def env(tmp_path_factory):
-    data = tmp_path_factory.mktemp("data")
-    values = {**os.environ, "CARTOCASH_DATA": str(data),
-              "CARTOCASH_DB": str(data / "warehouse" / "fixture.duckdb"),
-              "CARTOCASH_RESULTS": str(data / "results"), "DBT_PROFILES_DIR": "."}
-    done = subprocess.run([sys.executable, str(ROOT / "tests/build_fixture.py")], env=values,
-                          capture_output=True, text=True)
-    assert done.returncode == 0, done.stdout[-4000:] + done.stderr[-4000:]
-    return values
 
 
 def query(env, sql):
