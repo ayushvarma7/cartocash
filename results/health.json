@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-30",
+  "healthy": true,
+  "checks": [
+    {
+      "source": "retail",
+      "check": "latest load failed",
+      "passed": true,
+      "problems": [],
+      "problem_count": 0
+    },
+    {
+      "source": "retail",
+      "check": "period not loaded",
+      "passed": true,
+      "problems": [],
+      "problem_count": 0
+    },
+    {
+      "source": "retail",
+      "check": "unusual row count",
+      "passed": true,
+      "problems": [],
+      "problem_count": 0
+    },
+    {
+      "source": "retail",
+      "check": "fresh up to the newest landed period",
+      "passed": true,
+      "problems": [],
+      "newest_loaded": "2011-12"
+    },
+    {
+      "source": "web_events",
+      "check": "latest load failed",
+      "passed": true,
+      "problems": [],
+      "problem_count": 0
+    },
+    {
+      "source": "web_events",
+      "check": "period not loaded",
+      "passed": true,
+      "problems": [],
+      "problem_count": 0
+    },
+    {
+      "source": "web_events",
+      "check": "unusual row count",
+      "passed": true,
+      "problems": [],
+      "problem_count": 0
+    },
+    {
+      "source": "web_events",
+      "check": "fresh up to the newest landed period",
+      "passed": true,
+      "problems": [],
+      "newest_loaded": "2015-09-16"
+    }
+  ]
+}

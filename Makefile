@@ -3,7 +3,7 @@ DBT := cd dbt && ../.venv/bin/dbt
 PYTHON312 ?= python3.12
 
 .PHONY: setup test download land web web-real load build all publish export charts crosscheck \
-	tieout analysis experiment airflow-up backfill airflow-down docs forecast api agent-check agent-eval stream-up stream-drill stream-down
+	tieout analysis experiment airflow-up backfill airflow-down docs forecast api agent-check agent-eval stream-up stream-drill stream-down health alert-drill
 
 setup:
 	$(PYTHON312) -m venv .venv
@@ -100,3 +100,9 @@ stream-drill:   ## produce, crash the consumer, restart, redeliver, check counts
 
 stream-down:
 	docker compose --profile stream rm -sf redpanda
+
+health:         ## failed loads, missing periods, unusual volumes, freshness
+	$(PY) ingest/health.py
+
+alert-drill:    ## needs make airflow-up: bad file -> alert -> fix -> healthy
+	bash airflow/alert_drill.sh

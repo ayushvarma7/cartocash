@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-30",
+  "code_commit_at_run": "3d3315a",
+  "bad_file_run": "failed",
+  "health_after_bad_file": "failed",
+  "run_after_fix": "success",
+  "health_after_fix": "success",
+  "alerts_written_for": [
+    "pipeline_health.health",
+    "retail_monthly.validate"
+  ],
+  "passed": true
+}

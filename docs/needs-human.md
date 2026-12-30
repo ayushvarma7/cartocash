@@ -22,9 +22,9 @@ how would we know if it failed?" Write their answer and what confused them in
 `results/memo_reader_test.md`.
 
 ## 4. GitHub
-1. Create a public repository and push (not done for you).
-2. Confirm the `ci` workflow passes, and note its duration in `results/`.
-3. Make a branch that changes `expr: signed_amount` to `expr: gross_amount` in
+The repository is private and CI runs on every push.
+1. Make it public when you are ready to show it.
+2. Make a branch that changes `expr: signed_amount` to `expr: gross_amount` in
    `dbt/write_semantic.py`, run `.venv/bin/python dbt/write_semantic.py`, open a pull request and
    confirm CI fails. Turn on branch protection requiring `ci` so it blocks the merge.
 
@@ -48,3 +48,6 @@ No model has been run yet, so there is **no accuracy figure**. Pick one option, 
 Keys stay in your shell; never write them into a file in the repo. Hosted models may charge. The
 results land in `results/agent_eval_*.json`; read the wrong answers before quoting a number.
 
+## 8. Alerts to chat (optional)
+Put `ALERT_WEBHOOK_URL=<incoming webhook URL>` in `.env`, then restart Airflow. Without it, alerts
+are written to `data/alerts.jsonl` only.

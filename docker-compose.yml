@@ -15,6 +15,7 @@ x-airflow: &airflow
     AIRFLOW__API_AUTH__JWT_SECRET: ${AIRFLOW_JWT_SECRET}
     AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:${POSTGRES_PASSWORD}@postgres/airflow
     CARTOCASH_DATA: /opt/cartocash/data
+    ALERT_WEBHOOK_URL: ${ALERT_WEBHOOK_URL:-}
     CARTOCASH_DB: /opt/cartocash/data/warehouse/cartocash.duckdb
     DBT_TARGET_PATH: /tmp/dbt-target
     DBT_LOG_PATH: /tmp/dbt-logs
