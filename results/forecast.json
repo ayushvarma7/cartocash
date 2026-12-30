@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-30",
+  "code_commit_at_run": "e93ea96",
+  "series": "monthly net revenue, complete months only",
+  "months": 24,
+  "held_out_months": 6,
+  "method": "one month ahead, rolling origin",
+  "models": {
+    "seasonal_naive": {
+      "mae": 60414.09,
+      "mape_pct": 6.91
+    },
+    "seasonal_naive_growth": {
+      "mae": 70400.55,
+      "mape_pct": 8.4
+    },
+    "last_value": {
+      "mae": 134844.79,
+      "mape_pct": 12.1
+    }
+  },
+  "lowest_mae": "seasonal_naive",
+  "caveat": "Two years of history gives one earlier example of each season; six held-out months cannot separate models reliably."
+}

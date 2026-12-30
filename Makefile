@@ -3,7 +3,7 @@ DBT := cd dbt && ../.venv/bin/dbt
 PYTHON312 ?= python3.12
 
 .PHONY: setup test download land web web-real load build all publish export charts crosscheck \
-	tieout analysis experiment airflow-up backfill airflow-down docs
+	tieout analysis experiment airflow-up backfill airflow-down docs forecast
 
 setup:
 	$(PYTHON312) -m venv .venv
@@ -76,3 +76,6 @@ airflow-down:
 
 docs:
 	$(DBT) docs generate --profiles-dir .
+
+forecast:
+	$(PY) analysis/forecast/forecast.py
