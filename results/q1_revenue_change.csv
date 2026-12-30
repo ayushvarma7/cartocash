@@ -1,2 +1,2 @@
-net_y1,net_y2,net_change,net_change_pct,customers_y1,customers_y2,orders_per_customer_y1,orders_per_customer_y2,aov_y1,aov_y2,from_customer_count,from_order_frequency,from_order_value,from_sales_without_customer,from_cancellations
-9188552.63,9351342.37,162789.74,0.0177,4239,4293,4.292,4.106,459.76,467.94,105137.1,-367654.77,146479.55,342456.52,-63628.66
+net_y1,net_y2,net_change,net_change_pct,customers_y1,customers_y2,orders_per_customer_y1,orders_per_customer_y2,aov_y1,aov_y2,from_customer_count,from_order_frequency,from_order_value,from_sales_without_customer,from_cancellations,aov_y1_excl_same_day_reversals,aov_y2_excl_same_day_reversals
+9188552.63,9351342.37,162789.74,0.0177,4239,4293,4.292,4.106,459.76,467.94,105137.1,-367654.77,146479.55,342456.52,-63628.66,458.75,464.02

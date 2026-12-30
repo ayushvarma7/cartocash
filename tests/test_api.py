@@ -1,4 +1,6 @@
 """The API accepts only defined metrics and dimensions, and answers match the warehouse."""
+from concurrent.futures import ThreadPoolExecutor
+
 import duckdb
 import pytest
 from fastapi.testclient import TestClient
@@ -55,3 +57,9 @@ def test_answer_matches_the_warehouse(env, real):
 def test_a_country_that_is_not_in_the_data_is_refused(real):
     with pytest.raises(InvalidQuery):
         real.run(QuerySpec(["net_revenue"], country="x' or '1'='1"))
+
+
+def test_parallel_queries_do_not_hit_the_file_lock(real):
+    with ThreadPoolExecutor(4) as pool:
+        results = list(pool.map(lambda _: real.run(QuerySpec(["orders"])), range(4)))
+    assert all(result == results[0] for result in results)

@@ -7,7 +7,8 @@ web events, so they show the method and say nothing about any real shop.
 ## 1. Year on year (Dec 2009 to Nov 2010 against Dec 2010 to Nov 2011)
 Net revenue rose 1.8%, from £9,188,553 to £9,351,342 (+£162,790). Contributions:
 more identified customers +£105,137; fewer orders per customer (4.29 to 4.11) -£367,655;
-larger orders (£459.76 to £467.94) +£146,480; more sales with no customer id +£342,457;
+larger orders (£459.76 to £467.94; £458.75 to £464.02 without orders cancelled in full the same
+day, so much of this gain is one reversed order) +£146,480; more sales with no customer id +£342,457;
 more cancellations -£63,629.
 **Shows:** growth is small. **Infer:** identified customers order less often. **Cannot show:** why,
 or whether some "no customer id" sales are the same customers ordering another way.
@@ -20,7 +21,11 @@ products (48 of 4,739) earn 18.6%, the top 10% earn 61.6% and the top 20% earn 7
 Pooled over the January to May cohorts, month-1 retention was 20.0% in 2010 and 19.6% in 2011,
 month-3 24.5% against 18.9%, month-6 23.9% against 19.6%. Newer cohorts look somewhat worse at the
 same age and are much smaller. The December 2009 cohort (951 customers, 35% at month 1) includes
-customers who were buying before the data starts, so it is not comparable. Cells that cannot be
+customers who were buying before the data starts, so it is not comparable.
+**Caution:** the January to May 2010 cohorts probably also contain existing customers who simply did
+not order in December 2009, because a customer's first order in the data is treated as their first
+ever. That would make 2010 retention look better, so "newer cohorts are worse" may be partly or
+wholly this effect. The data cannot separate the two. Cells that cannot be
 observed yet are blank.
 
 ## 4. Segments
@@ -58,7 +63,7 @@ worth testing.
 The 200-order floor hides rarer pairs.
 
 ## 10. When orders arrive
-**Shows:** Thursday has the most orders (8,168), Saturday almost none (30), and noon is the busiest
+**Shows:** Thursday has the most orders (8,167), Saturday almost none (30), and noon is the busiest
 hour (6,369) (`results/q10_weekday_hour.csv`).
 **I infer:** the pattern looks like business buyers, and campaigns or staffing should follow it.
 **Cannot show:** why Saturday is empty (no trading, or no orders), or the time zone of the timestamps.
@@ -67,7 +72,7 @@ hour (6,369) (`results/q10_weekday_hour.csv`).
 **Shows:** of cancelled value from known customers, 49% matches a sale made the same day and 79% one
 made within 30 days; 4% has no earlier sale in the data (`results/q11_return_timing.csv`).
 Two very large orders, cancelled the same day, are about a third of this value; without them the
-same-day share is about 23%.
+same-day share is about 22%.
 **I infer:** checking unusually large orders at entry would remove more cancelled value than any
 change to a returns policy.
 **Cannot show:** reasons. The source does not link a cancellation to its sale, so matching is an estimate.
@@ -78,6 +83,7 @@ ranges from 1,041 to 2,143 GBP, against 352 to 658 in the first month
 (`results/q12_cohort_value.csv`). The December 2009 cohort is far higher (5,126) because it contains
 long-standing customers.
 **I infer:** most of a new customer's first-year revenue comes after the first month, so an
-acquisition budget judged on the first order would be too low.
+acquisition budget judged on the first order would be too low. The 2010 cohorts may include existing
+customers (see question 3), which would raise these figures.
 **Cannot show:** lifetime value or margin; this is revenue to date, and recent cohorts are blank
 because they are too young.

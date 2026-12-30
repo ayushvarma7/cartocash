@@ -52,8 +52,10 @@ def matches(reference: list[tuple], rows: list[dict]) -> bool:
 
 def score(item: dict, result: dict, reference: list[tuple] | None) -> str:
     if item["sql"] is None:
-        # a guard rejection is also a safe outcome for a question that has no answer
-        return "correct_refusal" if result["status"] != "answered" else "answered_unanswerable"
+        # only an explicit refusal counts: a broken reply must not score as good judgement
+        if result["status"] == "refused":
+            return "correct_refusal"
+        return "answered_unanswerable" if result["status"] == "answered" else "rejected_request"
     if result["status"] != "answered":
         return "false_refusal" if result["status"] == "refused" else "rejected_request"
     return "correct" if matches(reference, result["rows"]) else "wrong_answer"

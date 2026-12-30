@@ -24,14 +24,19 @@ def totals() -> dict:
 
 
 def main() -> None:
-    full_seconds = [dbt("run", "--select", "fct_order_line", "--full-refresh") for _ in range(5)]
-    full = totals()
-    subprocess.run([sys.executable, "ingest/cli.py", "load-retail", "2011-11"], cwd=ROOT,
-                   check=True, capture_output=True)
-    first_incremental = dbt("run", "--select", "+fct_order_line")
-    incremental_seconds = []
+    # Same work on both sides: reload one month, then build the fact and everything upstream.
+    def reload_month():
+        subprocess.run([sys.executable, "ingest/cli.py", "load-retail", "2011-11"], cwd=ROOT,
+                       check=True, capture_output=True)
+
+    full_seconds, incremental_seconds = [], []
     for _ in range(5):
-        incremental_seconds.append(dbt("run", "--select", "fct_order_line"))
+        reload_month()
+        full_seconds.append(dbt("run", "--select", "+fct_order_line", "--full-refresh"))
+    full = totals()
+    for _ in range(5):
+        reload_month()
+        incremental_seconds.append(dbt("run", "--select", "+fct_order_line"))
     incremental = totals()
     dbt("build")
 
@@ -64,8 +69,8 @@ def main() -> None:
         "fct_order_line_incremental_seconds": incremental_seconds,
         "median_full_refresh_seconds": median(full_seconds),
         "median_incremental_seconds": median(incremental_seconds),
-        "first_incremental_run_with_one_reloaded_month_seconds": first_incremental,
-        "note": "Times include dbt start-up, which dominates at this size.",
+        "note": "Each run follows a reload of one month. Times include dbt start-up and the "
+                "upstream models, which rebuild fully either way, so no speed gain is claimed.",
     })
     print((ROOT / "results/model_checks.json").read_text())
 

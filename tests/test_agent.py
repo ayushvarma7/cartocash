@@ -78,3 +78,18 @@ def test_sql_comparison_cannot_read_files(db):
 def test_sql_comparison_answers_a_select(db):
     result = answer_sql("q", says({"sql": "select count(*) n from marts.dim_country"}), db)
     assert result["status"] == "answered" and result["rows"][0]["n"] > 0
+
+
+def test_a_broken_reply_does_not_count_as_a_refusal():
+    result = answer("q", says("I am not sure."), NoData())
+    assert score({"sql": None}, result, None) == "rejected_request"
+
+
+@pytest.mark.parametrize("request_", [
+    {"metrics": ["net_revenue", "net_revenue"]},
+    {"metrics": ["net_revenue"], "country": ["France"]},
+])
+def test_odd_input_is_rejected_not_crashed(request_):
+    assert answer("q", says({"query": request_}), NoData())["status"] in ("answered", "rejected")
+    with pytest.raises(InvalidQuery):
+        to_spec(dict(request_)).dimensions()

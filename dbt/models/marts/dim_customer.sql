@@ -7,7 +7,8 @@ summary as (
         customer_key,
         min(order_date) filter (where not is_cancellation) as first_order_date,
         count(*) filter (where not is_cancellation) as order_count,
-        arg_max(country, order_date) as country
+        -- country of the first sale: the semantic layer calls this acquisition_country
+        arg_min(country, order_date) filter (where not is_cancellation) as country
     from sales
     group by customer_key
 )

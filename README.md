@@ -23,8 +23,10 @@
 > **simulated**. See [docs/needs-human.md](docs/needs-human.md) to swap in real events.
 
 ## Metrics
-Each is defined once in MetricFlow: [metric dictionary](docs/metric-dictionary.md). All metrics in
-[results/metric_crosscheck.csv](results/metric_crosscheck.csv) match a calculation from raw data.
+Official definitions live in MetricFlow ([metric dictionary](docs/metric-dictionary.md)) and serve
+the API and the agent. The SQL analysis and dashboard files compute in SQL from the same marts and
+are tied back to MetricFlow by checks ([metric_crosscheck.csv](results/metric_crosscheck.csv),
+[dashboard_tieout.csv](results/dashboard_tieout.csv)).
 
 ## Architecture
 ```
@@ -41,10 +43,10 @@ workbook, event files -> monthly / daily landing files + manifest
 | Revenue bridge, unexplained difference | 0 | results/revenue_bridge.csv |
 | Months backfilled by Airflow | 25 in 308 s | results/backfill.json |
 | Web days backfilled by Airflow (generated events) | 137 in 1,278 s | results/backfill_web.json |
-| `fct_order_line`, full refresh against incremental (median of 5) | 1.60 s against 1.27 s | results/model_checks.json |
+| `fct_order_line` after reloading a month: full refresh against incremental (median of 5) | 3.66 s against 3.38 s, no meaningful gain at this size | results/model_checks.json |
 | A/A false positive rate (simulated) | 5.9% (95% 4.9 to 7.0) | results/experiment.json |
 | Power, planned against achieved (simulated) | 80% against 78.8% | results/experiment.json |
-| Dashboard numbers tied to MetricFlow | 11 of 11 | results/dashboard_tieout.csv |
+| Exported dashboard CSV numbers tied to MetricFlow | 11 of 11 | results/dashboard_tieout.csv |
 
 ## More findings
 | Question | Short answer |
@@ -111,4 +113,4 @@ The two sources are different shops and are never joined. Raw data is not commit
 - Observational data: nothing here shows what caused a change.
 - About 23% of rows have no customer, so customer figures cover the rest only.
 - Two years is little history. December 2011 is partial.
-- CI has not run on GitHub yet (no remote); it runs the same `make test` that passes locally.
+- CI runs the fixtures build and tests on every push; it does not process the full dataset.

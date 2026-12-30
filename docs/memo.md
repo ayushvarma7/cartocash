@@ -9,8 +9,10 @@ product sales less cancellations.
 ## 1. Sales barely grew, because customers ordered less often
 **Evidence:** net sales went from £9.19m to £9.35m (+1.8%). Identified customers rose slightly and
 each order got a little larger, but orders per customer fell from 4.29 to 4.11. That fall is worth
-about £368,000, more than the gains from extra customers (£105,000) and larger orders (£146,000).
-Sales with no customer recorded rose by £342,000.
+about £368,000, more than the gain from extra customers (£105,000) and larger orders (£146,000).
+The "larger orders" gain is weaker than it looks: leaving out orders that were cancelled in full the
+same day, the average order rose from £458.75 to £464.02, not from £459.76 to £467.94. Sales with no
+customer recorded rose by £342,000.
 **Confidence:** high for the totals. Medium for the split, since many sales have no customer.
 
 ## 2. A quarter of customers bring three quarters of identified sales, and many others have stopped
@@ -21,8 +23,9 @@ They spent £1.76m over the two years.
 supplier. The £1.76m is past spending, not money we should expect to get back.
 
 ## 3. Cancellations are mostly a few very large orders
-**Evidence:** cancellations were £720,000, 3.7% of sales. Two very large orders, placed and then
-cancelled, are a third of that. They did not reduce net sales, but they distort daily reports.
+**Evidence:** in the two years, cancellations were £546,000, 2.9% of sales. One very large order,
+placed and then cancelled the same day, is 14% of that. A second, larger one (£168,000) followed in
+December 2011, after the period. They do not reduce net sales, but they distort daily reports.
 **Confidence:** high.
 
 ## What to do

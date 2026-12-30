@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
@@ -61,6 +62,10 @@ class QuerySpec:
         """Check the request and return the public-to-MetricFlow dimension map for it."""
         if not 1 <= len(self.metrics) <= MAX_METRICS:
             raise InvalidQuery(f"ask for 1 to {MAX_METRICS} metrics")
+        if not all(isinstance(m, str) for m in self.metrics):
+            raise InvalidQuery("metric names must be text")
+        if len(set(self.metrics)) != len(self.metrics):
+            raise InvalidQuery("ask for each metric once")
         unknown = [m for m in self.metrics if m not in CATALOG]
         if unknown:
             raise InvalidQuery(f"unknown metric: {', '.join(map(str, unknown))}")
@@ -75,6 +80,8 @@ class QuerySpec:
                 raise InvalidQuery(f"{name} is not a dimension of {', '.join(self.metrics)}")
         if len(TIME & set(self.group_by)) > 1:
             raise InvalidQuery("group by one time grain only")
+        if self.country is not None and not isinstance(self.country, str):
+            raise InvalidQuery("country must be a single name")
         if self.country is not None and "country" not in dims and "acquisition_country" not in dims:
             raise InvalidQuery("these metrics have no country")
         if self.months_since_first is not None:
@@ -98,6 +105,7 @@ class Runner:
     """Runs validated queries with the `mf` command on a snapshot taken at start."""
 
     def __init__(self, database: str | os.PathLike | None = None):
+        self._lock = threading.Lock()  # DuckDB allows one process on the file at a time
         default = ROOT / "data/warehouse/cartocash.duckdb"
         source = Path(database or os.environ.get("CARTOCASH_DB") or default)
         published = source.with_name(f"{source.stem}_readonly.duckdb")
@@ -156,7 +164,8 @@ class Runner:
         elif group:
             args += ["--order", ",".join(group)]
         args += ["--limit", str(spec.limit or MAX_ROWS)]
-        self._run("mf", *args)
+        with self._lock:
+            self._run("mf", *args)
         if not out.exists():
             return []
         names = {v: k for k, v in dims.items()} | {f"metric_time__{t}": t for t in TIME}

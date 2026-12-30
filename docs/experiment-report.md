@@ -65,3 +65,6 @@ visitor arrival order and counts a run if any look is below 5%.
   per visitor.
 - Novelty effects and weekly cycles argue for running whole weeks.
 - One primary metric only. Testing several needs a correction.
+
+The experiment metric is "visitor added to cart at least once" in any order. The funnel metric on the
+dashboard is stricter (view first, then cart), so the two rates differ slightly.
