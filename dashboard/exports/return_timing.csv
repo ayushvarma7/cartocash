@@ -1,0 +1,7 @@
+bucket,cancellation_lines,cancelled_value,share_of_value
+1: same day,1573,352043.98,0.4937
+2: 1 to 7 days,4862,110483.71,0.1549
+3: 8 to 30 days,5655,102081.63,0.1432
+4: 31 to 90 days,2541,70760.2,0.0992
+5: over 90 days,1479,47965.83,0.0673
+6: no earlier sale found,1532,29710.9,0.0417

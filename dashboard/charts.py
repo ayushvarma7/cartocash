@@ -1,4 +1,4 @@
-"""Static previews of the three dashboard pages, drawn from the CSV exports. NOT Tableau."""
+"""Static previews of the dashboard pages, drawn from the CSV exports. NOT Tableau."""
 import os
 from pathlib import Path
 
@@ -86,6 +86,46 @@ def customers():
     save(fig, "customers", "December 2009 'new' customers include existing ones.")
 
 
+def baskets_and_timing():
+    pairs, timing = read("basket_pairs"), read("weekday_hour")
+    fig, (a, b) = plt.subplots(2, 1, figsize=(12, 11), gridspec_kw={"height_ratios": [1, 1.4]})
+    fig.suptitle("Orders cluster around midday, and matching items are bought together",
+                 x=0.01, ha="left")
+    table = timing.pivot(index="iso_weekday", columns="hour", values="orders")
+    names = timing.drop_duplicates("iso_weekday").set_index("iso_weekday").weekday
+    image = a.imshow(np.ma.masked_invalid(table.values), cmap="Blues", aspect="auto")
+    a.set_yticks(range(len(table)), [names[d] for d in table.index])
+    a.set_xticks(range(len(table.columns)), table.columns)
+    a.set_title("Orders by weekday and hour, all months (blank = none)")
+    fig.colorbar(image, ax=a, fraction=0.02)
+    top = pairs.head(12).iloc[::-1]
+    labels = [f"{x[:30]} + {y[:30]}" for x, y in zip(top.product_a, top.product_b)]
+    b.barh(labels, top.lift, color=BLUE)
+    for i, row in enumerate(top.itertuples()):
+        b.text(row.lift, i, f" {row.orders_together:,} orders", va="center", fontsize=7)
+    b.set_title("Product pairs with the highest lift (in at least 200 orders together)")
+    save(fig, "baskets_timing", "Lift compares with chance; it does not show one causes the other.")
+
+
+def value_and_returns():
+    value, returns = read("cohort_value"), read("return_timing")
+    fig, (a, b) = plt.subplots(2, 1, figsize=(11, 9))
+    fig.suptitle("Value builds over months; most cancelled value can be traced to a recent sale",
+                 x=0.01, ha="left")
+    table = value.pivot(index="cohort_month", columns="months_since_first",
+                        values="cumulative_net_per_customer")
+    for age, colour in zip((0, 3, 6, 12), (GREY, "#63b3ed", BLUE, "#1a365d")):
+        a.plot([m[:7] for m in table.index], table[age], marker="o", ms=3, color=colour,
+               label=f"after {age} months")
+    a.set_title("Cumulative net revenue per customer by first-order month, GBP "
+                "(first cohort includes existing customers)")
+    a.tick_params(axis="x", rotation=90)
+    a.legend(frameon=False, fontsize=7)
+    b.barh([s[3:] for s in returns.bucket][::-1], returns.share_of_value[::-1] * 100, color=BLUE)
+    b.set_title("Share of cancelled value (known customers) by days since the matching sale, %")
+    save(fig, "value_returns", "Matching a cancellation to a sale is an estimate.")
+
+
 def funnel():
     steps, category = read("funnel_steps"), read("funnel_by_category")
     buyers = read("time_to_purchase")
@@ -110,6 +150,8 @@ def funnel():
 if __name__ == "__main__":
     executive()
     customers()
+    baskets_and_timing()
+    value_and_returns()
     if (DATA / "funnel_steps.csv").exists():
         funnel()
     print(f"wrote previews to {OUT}")

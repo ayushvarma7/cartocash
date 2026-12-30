@@ -46,3 +46,12 @@ is partial, and credit: "Online Retail II, D. Chen, UCI, CC BY 4.0". For real Re
 1. Test each filter. 2. Check the ten numbers in `results/dashboard_tieout.csv` on screen.
 3. Put the public link in README.md and screenshots in `dashboard/screenshots/tableau_*.png`.
 4. Save the workbook into `dashboard/workbook/`.
+
+## Page 4: Timing and baskets
+Data: `weekday_hour.csv` (heatmap: weekday rows, hour columns, orders as colour) and
+`basket_pairs.csv` (bar of lift, with orders together as a label). State that lift is not causation.
+
+## Page 5: Value and returns
+Data: `cohort_value.csv` (lines of cumulative net revenue per customer at 0, 3, 6 and 12 months;
+keep blanks blank) and `return_timing.csv` (bar of share of cancelled value). State that the first
+cohort includes existing customers and that matching cancellations to sales is an estimate.

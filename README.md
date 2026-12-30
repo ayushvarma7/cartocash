@@ -44,7 +44,42 @@ workbook, event files -> monthly / daily landing files + manifest
 | `fct_order_line`, full refresh against incremental (median of 5) | 1.60 s against 1.27 s | results/model_checks.json |
 | A/A false positive rate (simulated) | 5.9% (95% 4.9 to 7.0) | results/experiment.json |
 | Power, planned against achieved (simulated) | 80% against 78.8% | results/experiment.json |
-| Dashboard numbers tied to MetricFlow | 10 of 10 | results/dashboard_tieout.csv |
+| Dashboard numbers tied to MetricFlow | 11 of 11 | results/dashboard_tieout.csv |
+
+## More findings
+| Question | Short answer |
+|---|---|
+| Bought together | sets such as the herb markers: an order with one usually has the others (80 to 93%) |
+| Busiest time | Thursday and noon; Saturday has 30 orders in two years |
+| Cancellations | 79% of known-customer cancelled value matches a sale in the previous 30 days; two huge orders are a third of the total |
+| Value per customer | 1,041 to 2,143 GBP net revenue in the first 12 months (January to November 2010 cohorts) |
+
+Details and limits: [analysis/findings.md](analysis/findings.md). Static previews (not Tableau):
+
+![Timing and baskets](dashboard/screenshots/baskets_timing.png)
+
+![Value and returns](dashboard/screenshots/value_returns.png)
+
+## Also built
+| What | State | More |
+|---|---|---|
+| Revenue forecast | seasonal naive (6.91% error on 6 held-out months) beat a growth-adjusted model (8.40%) | [docs/forecast.md](docs/forecast.md) |
+| Metrics API | read-only, validated queries; `make api` | [docs/metrics-api.md](docs/metrics-api.md) |
+| Metrics agent | 30 questions, answer key checked (22 of 22); no model run yet | [docs/metrics-agent.md](docs/metrics-agent.md) |
+| Snowflake target | profile and notes only, never run | [docs/snowflake.md](docs/snowflake.md) |
+
+## Screenshots
+Airflow, monthly retail loads:
+
+![Airflow retail_monthly runs](docs/img/airflow_retail_monthly.png)
+
+Airflow, daily web loads (generated events):
+
+![Airflow web_daily runs](docs/img/airflow_web_daily.png)
+
+dbt lineage, from raw tables to metrics, dashboard and memo:
+
+![dbt lineage graph](docs/img/dbt_lineage.png)
 
 ## How to run
 Needs Python 3.12; Docker only for Airflow.

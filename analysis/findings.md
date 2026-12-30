@@ -47,3 +47,37 @@ small because the generator applies the same rates everywhere.
 ## 8. Sample size (SIMULATED plan on generated visitors)
 Baseline 6.1% of visitors add to cart and about 1,095 new visitors arrive per day. A 10% relative
 lift needs 25,192 visitors per arm, about 47 days; 5% needs 180 days; 20% needs 13 days.
+
+## 9. Products bought together
+**Shows:** the 20 pairs with the highest lift (in at least 200 orders together) are dominated by sets:
+the herb markers, then Christmas tree decorations. Where one herb marker is in an order, another is in it too 80 to 93% of the time
+(`results/q9_basket_affinity.csv`).
+**I infer:** customers buy the set, so selling it as one item or suggesting the missing pieces is
+worth testing.
+**Cannot show:** that a suggestion would add sales; many of these may already be bought as sets.
+The 200-order floor hides rarer pairs.
+
+## 10. When orders arrive
+**Shows:** Thursday has the most orders (8,168), Saturday almost none (30), and noon is the busiest
+hour (6,369) (`results/q10_weekday_hour.csv`).
+**I infer:** the pattern looks like business buyers, and campaigns or staffing should follow it.
+**Cannot show:** why Saturday is empty (no trading, or no orders), or the time zone of the timestamps.
+
+## 11. How quickly purchases are cancelled
+**Shows:** of cancelled value from known customers, 49% matches a sale made the same day and 79% one
+made within 30 days; 4% has no earlier sale in the data (`results/q11_return_timing.csv`).
+Two very large orders, cancelled the same day, are about a third of this value; without them the
+same-day share is about 23%.
+**I infer:** checking unusually large orders at entry would remove more cancelled value than any
+change to a returns policy.
+**Cannot show:** reasons. The source does not link a cancellation to its sale, so matching is an estimate.
+
+## 12. Revenue per customer over time
+**Shows:** for cohorts first seen January to November 2010, net revenue per customer after 12 months
+ranges from 1,041 to 2,143 GBP, against 352 to 658 in the first month
+(`results/q12_cohort_value.csv`). The December 2009 cohort is far higher (5,126) because it contains
+long-standing customers.
+**I infer:** most of a new customer's first-year revenue comes after the first month, so an
+acquisition budget judged on the first order would be too low.
+**Cannot show:** lifetime value or margin; this is revenue to date, and recent cohorts are blank
+because they are too young.

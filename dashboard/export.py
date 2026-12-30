@@ -94,6 +94,11 @@ WEB = {
         from d group by 1 order by 1""",
 }
 
+# The extra pages use the analysis SQL itself, so a number cannot differ between the two.
+for _name, _file in {"basket_pairs": "q9_basket_affinity", "weekday_hour": "q10_weekday_hour",
+                     "return_timing": "q11_return_timing", "cohort_value": "q12_cohort_value"}.items():
+    RETAIL[_name] = (ROOT / "analysis" / f"{_file}.sql").read_text()
+
 
 def export() -> list:
     OUT.mkdir(parents=True, exist_ok=True)

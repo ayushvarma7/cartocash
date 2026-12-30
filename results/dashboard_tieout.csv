@@ -9,3 +9,4 @@ check,dashboard_export,metricflow,difference,match
 "net revenue, France",293626.34,293626.34,0.0,True
 "month-1 retention, all cohorts",0.2334457660216581,0.2334457660216581,0.0,True
 strict view-to-cart rate,0.046201595917044716,0.046201595917044716,0.0,True
+"gross revenue, sum of weekday and hour cells",19700954.440000005,19700954.457,-0.017,True

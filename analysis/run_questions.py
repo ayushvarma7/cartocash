@@ -1,4 +1,4 @@
-"""Run the eight business questions and save each answer in results/."""
+"""Run the business questions and save each answer in results/."""
 import sys
 from pathlib import Path
 
@@ -9,7 +9,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "experiment"))
 from stats import sample_size  # noqa: E402
 
 QUESTIONS = ["q1_revenue_change", "q2_concentration", "q3_retention", "q4_segments",
-             "q5_cancellations", "q6_funnel", "q7_time_to_purchase"]
+             "q5_cancellations", "q6_funnel", "q7_time_to_purchase",
+             "q9_basket_affinity", "q10_weekday_hour", "q11_return_timing", "q12_cohort_value"]
 
 
 def sizing(con):

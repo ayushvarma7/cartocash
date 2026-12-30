@@ -1,4 +1,4 @@
-"""Check ten dashboard export numbers against MetricFlow, saved to results/dashboard_tieout.csv."""
+"""Check eleven dashboard export numbers against MetricFlow, saved to results/dashboard_tieout.csv."""
 import os
 import sys
 from pathlib import Path
@@ -50,11 +50,13 @@ def main() -> None:
         ("strict view-to-cart rate",
          steps.strict_sessions["add_to_cart"] / steps.strict_sessions["view"],
          total.view_to_cart_rate),
+        ("gross revenue, sum of weekday and hour cells", read("weekday_hour").gross_revenue.sum(),
+         mf_query(["gross_revenue"]).gross_revenue.iloc[0]),
     ]
     rows = [{"check": name, "dashboard_export": float(a), "metricflow": float(b),
              "difference": round(float(a) - float(b), 6),
              # exports are rounded to pence, then summed over up to 25 months
-             "match": abs(float(a) - float(b)) <= 0.15} for name, a, b in checks]
+             "match": abs(float(a) - float(b)) <= (1.0 if "weekday" in name else 0.15)} for name, a, b in checks]
     table = pd.DataFrame(rows)
     save_csv("dashboard_tieout.csv", table)
     print(table.to_string(index=False))
