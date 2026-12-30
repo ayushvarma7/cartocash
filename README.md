@@ -40,6 +40,7 @@ workbook, event files -> monthly / daily landing files + manifest
 | Source rows | 1,067,371 | results/profile.json |
 | Revenue bridge, unexplained difference | 0 | results/revenue_bridge.csv |
 | Months backfilled by Airflow | 25 in 308 s | results/backfill.json |
+| Web days backfilled by Airflow (generated events) | 137 in 1,278 s | results/backfill_web.json |
 | `fct_order_line`, full refresh against incremental (median of 5) | 1.60 s against 1.27 s | results/model_checks.json |
 | A/A false positive rate (simulated) | 5.9% (95% 4.9 to 7.0) | results/experiment.json |
 | Power, planned against achieved (simulated) | 80% against 78.8% | results/experiment.json |
@@ -57,7 +58,7 @@ make test
 make all
 ```
 `make all` downloads the workbook (45 MB), generates web events, builds and checks everything.
-For orchestration: `make airflow-up`, then `make backfill`, then `make airflow-down`.
+For orchestration: `make airflow-up`, then `make backfill` and `bash airflow/backfill_web.sh`, then `make airflow-down`.
 
 ## Data and licences
 - Online Retail II: Chen, D. (2012), UCI Machine Learning Repository,
