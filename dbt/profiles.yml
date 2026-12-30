@@ -5,3 +5,15 @@ cartocash:
       type: duckdb
       path: "{{ env_var('CARTOCASH_DB', '../data/warehouse/cartocash.duckdb') }}"
       threads: 4
+    # Untested: see docs/snowflake.md. Needs dbt-snowflake and the variables below.
+    snowflake:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT', '') }}"
+      user: "{{ env_var('SNOWFLAKE_USER', '') }}"
+      private_key_path: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PATH', '') }}"
+      private_key_passphrase: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PASSPHRASE', '') }}"
+      role: "{{ env_var('SNOWFLAKE_ROLE', 'CARTOCASH_ROLE') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE', 'CARTOCASH_WH') }}"
+      database: "{{ env_var('SNOWFLAKE_DATABASE', 'CARTOCASH') }}"
+      schema: analytics
+      threads: 4
